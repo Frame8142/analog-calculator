@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Conversion Calculator | SCADA/DBMS</title>
+    <meta name="description" content="Calculate A and B values for analog conversion in SCADA/DBMS systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                🚀
+            </div>
+            <h1>Analog Conversion</h1>
+            <p>SCADA / DBMS Calculator 🌌</p>
+        </header>
+
+        <main>
+            <div class="glass-panel input-section">
+                <div class="form-group">
+                    <label for="mode-select">🪐 Conversion Mode</label>
+                    <div class="custom-select-wrapper">
+                        <select id="mode-select">
+                            <option value="1">Mode 1: Ax + B (±)</option>
+                            <option value="2">Mode 2: Ax + B (Positive)</option>
+                        </select>
+                        <i class="ri-arrow-down-s-line select-icon"></i>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="low-input">☄️ Low (Min)</label>
+                        <input type="number" id="low-input" placeholder="e.g. -8" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="high-input">🌠 High (Max)</label>
+                        <input type="number" id="high-input" placeholder="e.g. 8" step="any">
+                    </div>
+                </div>
+
+                <button id="calculate-btn" class="btn primary-btn">
+                    <span>Calculate! 🛰️</span>
+                </button>
+            </div>
+
+            <div class="glass-panel output-section" id="output-section">
+                <div class="results-grid">
+                    <div class="result-card">
+                        <span class="result-label">🌟 Value A</span>
+                        <div class="result-value-group">
+                            <span class="result-value" id="a-value">-</span>
+                            <button class="icon-btn tooltip" id="copy-a" data-tooltip="Copy A">
+                                📡
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">🌟 Value B</span>
+                        <div class="result-value-group">
+                            <span class="result-value" id="b-value">-</span>
+                            <button class="icon-btn tooltip" id="copy-b" data-tooltip="Copy B">
+                                📡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="copy-both-btn" class="btn secondary-btn">
+                        <span>🛸 Copy A, B</span>
+                    </button>
+                    <button id="convert-mode-btn" class="btn secondary-btn outline">
+                        <span>💫 Convert to Mode <span id="target-mode-num">2</span></span>
+                    </button>
+                </div>
+
+
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast">
+        👽 <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
